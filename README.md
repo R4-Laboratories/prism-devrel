@@ -1,24 +1,49 @@
-<p align="center">
-  <a href="https://afflom.github.io/prism-devrel/case-studies/"><b>Case studies</b></a>
-  ·
-  <a href="https://afflom.github.io/prism-devrel/">App</a>
-  ·
-  <a href="https://afflom.github.io/prism-devrel/llms.txt">llms.txt</a>
-  ·
-  <a href="https://uor.foundation/docs">Prism docs</a>
-  ·
-  <a href="https://github.com/afflom/uorust">UORust</a>
-  ·
-  <a href="AGENTS.md">Agent rules</a>
-</p>
+<p align="center"><img src="brand/foundation/public/favicon.png" width="88" height="88" alt="Prism DevRel project icon"></p>
+
+# Prism DevRel
+
+**Learn how Prism projects are modeled, proved, and explored through real case studies.**
+
+Most developer tools explain features in isolation. Prism DevRel connects the pieces: it gathers examples from pinned Prism projects, organizes their model records into learning paths, and links each record to the material that teaches it. It also includes a prompt-driven builder for generating Prism application examples.
+
+**Who this is for:** Developers evaluating Prism, contributors building learning material, and maintainers checking that documented model records have educational coverage.
+
+**Start here:** [Explore the case studies](https://afflom.github.io/prism-devrel/case-studies/) · [Open the published app](https://afflom.github.io/prism-devrel/) · [Read the Prism docs](https://uor.foundation/docs) · [Contribute](#contributing-and-governance)
 
 <p align="center">
-  <a href="https://github.com/afflom/prism-devrel/actions/workflows/bootstrap.yml"><img src="https://github.com/afflom/prism-devrel/actions/workflows/bootstrap.yml/badge.svg?branch=main" alt="bootstrap"></a>
-  <a href="https://github.com/afflom/prism-devrel/actions/workflows/pages.yml"><img src="https://github.com/afflom/prism-devrel/actions/workflows/pages.yml/badge.svg?branch=main" alt="pages"></a>
-  <img src="https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue" alt="License: MIT OR Apache-2.0">
+  <a href="https://github.com/UOR-Foundation/prism-devrel/actions/workflows/bootstrap.yml"><img src="https://github.com/UOR-Foundation/prism-devrel/actions/workflows/bootstrap.yml/badge.svg?branch=main" alt="Prism DevRel bootstrap CI status"></a>
+  <a href="https://github.com/UOR-Foundation/prism-devrel/actions/workflows/pages.yml"><img src="https://github.com/UOR-Foundation/prism-devrel/actions/workflows/pages.yml/badge.svg?branch=main" alt="Prism DevRel Pages workflow status"></a>
+  <a href="LICENSE-MIT"><img src="https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue" alt="License: MIT or Apache-2.0"></a>
 </p>
 
-# Prism-DevRel
+**Contents:** [Try it](#quick-start) · [Published resources](#what-is-published) · [Prompt builder](#one-prompt-a-whole-prism-app) · [Catalog generation](#how-the-catalog-is-made) · [Model reference](#the-model) · [Commands](#everyday-commands) · [Governance](#contributing-and-governance) · [Technical details](#technical-reference)
+
+## Quick start
+
+**Read without installing:** Visit a [case study](https://afflom.github.io/prism-devrel/case-studies/) and follow a facet's linked learning resource. Each case study identifies the source revision it describes. The published site is still linked at its established `afflom.github.io` location; an organization-owned Pages migration is **not** claimed here.
+
+**Inspect the builder locally:** With Node.js and a checkout of this repository:
+
+```sh
+git clone https://github.com/UOR-Foundation/prism-devrel.git
+cd prism-devrel
+node builder/cli.mjs schema
+node builder/cli.mjs check examples/rule-30-cell.prompt.json
+```
+
+The `schema` command prints the builder's expected prompt shape; `check` validates the tracked Rule 30 example. The commands are source-inspected but have **not been executed as part of this documentation change**. Generating an app and verifying it is a separate, heavier task requiring the pinned SDK and template. **Known compatibility gap:** [issue #27](https://github.com/UOR-Foundation/prism-devrel/issues/27) documents builder output that does not build with `prism-code@0.11.x` due to a Lean toolchain/lock mismatch. Do not advertise the builder as generally compatible with `prism-code@latest` until that issue is resolved and tested.
+
+## Contributing and governance
+
+The source of truth for behavioral claims is the Prism/LexLean model, not the generated catalog or site copy. Read [AGENTS.md](AGENTS.md) before edits; the complete native gate is `just vv` through the SDK pinned by `prismpm.lock`. The [governance proposal](https://github.com/UOR-Foundation/prism-devrel/pulls) and repository's governance files distinguish verified contributor evidence from formal appointments. Do not infer that GitHub permissions or authored commits establish a maintainer appointment. Security issues should not be posted with sensitive details in public issues; the private intake process is not yet established in this repository.
+
+## Technical reference
+
+The following full technical reference is retained from the previous README, including the builder, subject pinning, proof coverage, request format and operational commands. Claims about upstream compatibility should be read alongside the known issue above.
+
+---
+
+## Project model
 
 Prism-DevRel is a Prism model of developer relations. Its stakeholders are
 developers, its features are learning resources and its journeys are learning
